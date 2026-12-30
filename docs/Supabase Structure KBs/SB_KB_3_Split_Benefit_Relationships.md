@@ -68,9 +68,10 @@ and the read-side `COALESCE` each assert the rule independently, so fixing one h
 live. Fix: defaults and `COALESCE` fallbacks on financial/attribution columns must be **inert**
 (`NULL` / `0` / `'unknown'`) so an omission is visible and a real value must be supplied — and audit
 both heads together. (One instance of a general rule; see `gen-migration.md` "What to Check For".
-Field-attestation is downstream-incident-sourced: a `parsons_split_pct DEFAULT 75` + view
-`COALESCE(..., 75)` put ~$97k of mis-credit at risk across 13 settlements before both heads were
-dropped. Installed 2026-07-07, not yet proven in a live run in this framework's projects.)
+Field-attestation is downstream-incident-sourced: a business-value `DEFAULT` on a
+`sponsor_split_pct` column plus a matching view `COALESCE` put real settlements at risk of
+mis-credit before both heads were dropped. Installed 2026-07-07, not yet proven in a live run in
+this framework's projects.)
 
 ---
 

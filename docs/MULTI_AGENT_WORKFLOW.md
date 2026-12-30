@@ -205,7 +205,7 @@ regression surface: shared components, shared query hooks, dependent Supabase po
 only the new feature — `SCOPE.md`'s "Adjacent features … still work after the change" belongs here as
 an operative Phase-8 step, not just a Definition-of-Done example. A clean verification is an
 honestly-clean result, not proof of under-testing (the same honest-clean epistemic as the A3 smoke
-truth-gate / `verification-discipline-adoption-spec.md` §3, and the audit-code blind-spot-honesty
+truth-gate, and the audit-code blind-spot-honesty
 clause). `Installed 2026-07-07, not yet proven in a live run` — the regression-surface half is
 field-recognized (`AUDIT_FINDINGS.md` L5), the diff-as-risk-map targeting is not yet fired.
 

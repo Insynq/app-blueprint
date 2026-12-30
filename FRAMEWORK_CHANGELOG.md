@@ -54,6 +54,13 @@ Only the canonical repo (this repo) maintains `FRAMEWORK_CHANGELOG.md`. Adopter 
 
 ---
 
+## [Unreleased]
+
+### Changed
+- Internal framework-development notes (the intake and adoption specs that sat at the `docs/` root, and the framework's own phase and worker plan documents) are no longer kept in this repository. Older entries below that cite one of those files describe the release as it shipped; the files themselves are kept outside the repository. Nothing installed in adopter projects changes: those files were never shipped, and an adopter's own `docs/plans/` folder stays `project-owned`.
+- `.framework-manifest.json`: the four internal spec entries dropped from `excluded` (the files no longer exist here).
+- Shipped citations of those internal notes (`/triage`, `docs/MULTI_AGENT_WORKFLOW.md`, `docs/Mobile KBs/MOB_KB_00_Index.md`) reworded so they no longer point at a file path; one field example in `docs/Supabase Structure KBs/SB_KB_3` reworded in general terms.
+
 ## [0.5.0] - 2026-07-13
 
 First web→native harvest: the **mobile-port-intake** — a new Mobile stack-reference KB family plus a `/port-mobile` orchestrator, field-derived from one live web→React Native/Expo port (July 2026), **iOS-validated only** (Android-adjacent claims flagged unproven). Spec at `docs/mobile-port-intake-spec.md` (LOCKED 2026-07-13, internal — excluded from adopter installs). Applied by 4 disjoint-ownership workers in two waves plus a user-granted Addendum E (post-port delta sync); all eight Phase 8 integration checks passed against the working tree, plus an independent Addendum E re-verification `[verified: Phase 8 record, docs/plans/mobile-port-intake/phase-plan.md]`.
@@ -115,7 +122,7 @@ Second agent→app sister-framework port: the **agent-blueprint v0.6 intake** �
 
 - **`.claude/commands/triage.md` — new `/triage` command** (C-6). Backlog sorting fan-out: enumerate the item set and freeze its count N, dispatch one investigator per item, stress-test each verdict with an independent judge (reusing `/audit-code`'s Refutation Ledger mechanic), and reconcile a **fail-loud coverage tally** against N — a dropped item is reported `UNVERIFIED`, never silently lost. Produces action buckets (ready / needs-work / superseded / rewrite) and hands graduated items to `/plan`. Listed in the CLAUDE.md and README command tables. `Installed, not yet proven in a live run` (the coverage-tally discipline itself is field-attested downstream).
 - **Lane A — DB write-integrity:**
-  - `docs/Supabase Structure KBs/SB_KB_3` Anti-patterns: **business-meaning `DEFAULT` / `COALESCE` on financial-attribution columns** — the two-headed trap (write-side DEFAULT + read-side COALESCE each assert the rule independently) that silently defeats the file's own not-null CHECK; defaults on such columns must be inert (`NULL`/`0`/`'unknown'`). Incident-sourced: a `DEFAULT 75` + view `COALESCE(...,75)` put ~$97k of mis-credit at risk across 13 settlements downstream.
+  - `docs/Supabase Structure KBs/SB_KB_3` Anti-patterns: **business-meaning `DEFAULT` / `COALESCE` on financial-attribution columns** — the two-headed trap (write-side DEFAULT + read-side COALESCE each assert the rule independently) that silently defeats the file's own not-null CHECK; defaults on such columns must be inert (`NULL`/`0`/`'unknown'`). Incident-sourced: a business-value `DEFAULT` plus a matching view `COALESCE` put real settlements at risk of mis-credit downstream.
   - `.claude/commands/gen-migration.md` "What to Check For": audit/status-change timestamps (`occurred_at`, `executed_at`, …) must carry `DEFAULT now()` at the DB — never an app-supplied value or literal (the runtime clock is not the DB clock); plus the inert-defaults rule above at migration-authoring time.
   - `docs/Obs KBs/OBS_KB_3`: ALWAYS/NEVER rule — audit-log timestamps default to `now()` at the DB.
 - **Lane B — orchestration & verification:**
@@ -168,7 +175,7 @@ Fixes a manifest-completeness bug in the v0.2.0 release and adds a `/ship` gate 
 
 ## [0.2.0] - 2026-06-26
 
-Reverse sister-framework adoption: ports agent-blueprint's verification & safety-discipline layer (its v0.4.0–v0.5.1 work) into app-blueprint, reframed for web apps. The change-set was field-validated against 12 real downstream transcripts (9 eXp Onboarding + 3 Kai-App), which **inverted** the original draft's priorities — so the additions are ordered by what the field actually proved. Spec: `docs/verification-discipline-adoption-spec.md` (LOCKED 2026-06-26).
+Reverse sister-framework adoption: ports agent-blueprint's verification & safety-discipline layer (its v0.4.0–v0.5.1 work) into app-blueprint, reframed for web apps. The change-set was field-validated against 12 real downstream transcripts from two projects, which **inverted** the original draft's priorities — so the additions are ordered by what the field actually proved. Spec: `docs/verification-discipline-adoption-spec.md` (LOCKED 2026-06-26).
 
 **Provenance discipline applied to this very release.** The proven-core additions (A3 ship truth-gate, A4 provenance) are **field-attested** — 6 + 5 confirmed downstream instances incl. a re-verified prod outage. The adversarial-skeptic and smoke-debt additions (A1, A2, N1, N2) are installed but their *specific mechanisms* have **not yet fired in a live run** — each carries the literal `Installed, not yet proven in a live run.` flag in its own prose. B1 ships as a reference KB only (0 field instances; silent-open is a runtime phenomenon absent from dev transcripts).
 
