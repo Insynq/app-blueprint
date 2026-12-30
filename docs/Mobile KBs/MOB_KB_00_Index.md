@@ -70,7 +70,7 @@ Do not update MOB_KBs to reflect project-specific decisions. These are stack pat
 
 ## What these files do NOT cover
 
-Mirrors the intake spec's Parked table; each item has a promotion trigger there.
+Parked items; each one carries its promotion trigger.
 
 - **Android** — unproven, no field run; every iOS-validated claim that might differ is flagged. (Promotes on the first Android field run.)
 - **Mobile billing / IAP** (StoreKit, Play Billing) — genuinely divergent domain. (Promotes on the first adopter mobile app with payments.)

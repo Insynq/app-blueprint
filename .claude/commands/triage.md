@@ -11,8 +11,8 @@ arguments:
 > **`Installed 2026-07-07, not yet proven in a live run.`** Ported from agent-blueprint's
 > `/triage`. The fan-out mechanic has not yet fired in an app-blueprint live run — treat its first
 > few runs as calibration. The one exception is the fail-loud coverage tally (Steps 1 + 5): that
-> exact dropped-agent discipline is **already field-attested downstream** —
-> `docs/verification-discipline-adoption-spec.md` §14 records two schema-forced verify agents that
+> exact dropped-agent discipline is **already field-attested downstream** — the framework's
+> internal adoption notes (not published) record two schema-forced verify agents that
 > died and were logged `UNVERIFIED` rather than silently dropped.
 
 **IMPORTANT: This command orchestrates a fan-out of subagents. The main session enumerates the backlog, dispatches one investigator per item, stress-tests each verdict with an independent judge, and reconciles a fail-loud coverage tally. It reuses the Refutation Ledger mechanic from `/audit-code` — do NOT invent a new panel format.**
@@ -69,14 +69,14 @@ Record a **Refutation Ledger** (Item | Investigator bucket | Judge verdict | Con
 The orchestrator (main session) resolves **only contested verdicts** — those where the investigator and judge disagree, or where independent judges split. Leave uncontested verdicts as they stand.
 
 - **A split is a positive escalation signal, not noise.** Surface every contested item with **both positions quoted** and route it to the operator/human for the call. Never average two buckets into a third or silently pick one.
-- **Unanimity earns nothing.** Agreement between investigator and judge is NOT promoted to "verified" — correlated agents that share a seed error launder a false verdict into false confidence. This is the same "the synthesis is the least-trustworthy layer; verify the primaries" rule the `/audit-code` Refutation Pass rests on (`docs/verification-discipline-adoption-spec.md` §12 `[PROC-4]`). A unanimous verdict is *un-contested*, which is all the ledger claims for it — not *independently confirmed*.
+- **Unanimity earns nothing.** Agreement between investigator and judge is NOT promoted to "verified" — correlated agents that share a seed error launder a false verdict into false confidence. This is the same "the synthesis is the least-trustworthy layer; verify the primaries" rule the `/audit-code` Refutation Pass rests on. A unanimous verdict is *un-contested*, which is all the ledger claims for it — not *independently confirmed*.
 
 ## Step 5: Coverage guard — MANDATORY, fail loud
 
 This is the one non-negotiable mechanic. Reconcile the tally against the frozen **N** from Step 1:
 
 - **N items in → N verdicts out.** Count the verdicts in the ledger. If it does not equal N, the run **fails loud** — do not present a triage table that silently covers fewer items than went in.
-- **Any dropped or failed investigator/judge = verdict `UNVERIFIED`** for that item, surfaced **loudly** as its own row in the output table. A subagent that died, timed out, or returned nothing does NOT get omitted — it gets an `UNVERIFIED` row so the gap is visible, never silent. (This exact failure mode is field-attested downstream: `docs/verification-discipline-adoption-spec.md` §14 records two schema-forced verify agents that died and were logged `UNVERIFIED` rather than being silently dropped from the coverage count.)
+- **Any dropped or failed investigator/judge = verdict `UNVERIFIED`** for that item, surfaced **loudly** as its own row in the output table. A subagent that died, timed out, or returned nothing does NOT get omitted — it gets an `UNVERIFIED` row so the gap is visible, never silent. (This exact failure mode is field-attested downstream: the framework's internal adoption notes (not published) record two schema-forced verify agents that died and were logged `UNVERIFIED` rather than being silently dropped from the coverage count.)
 - The output's count line (Step 6) states the reconciliation explicitly so a coverage drop cannot be laundered into a clean-looking table.
 
 ## Step 6: Output — triage table, order of operations, count line
